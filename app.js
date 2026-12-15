@@ -38,7 +38,12 @@ const THEMES = {
   ocean:    {bg:'#D3DDE5',tile:'#F5F8FA',ink:'#0F2233',sub:'#4D5E6E',faint:'#566778',line:'#E1E8EE',track:'#E3EAF0',hero:'#0F2A44',heroInk:'#EEF4F8',heroSub:'#9DB2C6',heroTrack:'#22405C',accent:'#6ED6CB',onAccent:'#0A2230',onAccentSub:'#163847',btnInk:'#E9FBF8',work:'#3567CF',personal:'#C2531A',rain:'#2B5FB3',sat:'#2B5FB3',sun:'#B4372B',dotIdle:'#C8D3DC',todayBg:'#0F2A44',todayInk:'#EEF4F8',todayDot:'#6ED6CB'},
   mono:     {bg:'#E8E8E6',tile:'#FFFFFF',ink:'#111111',sub:'#575757',faint:'#636363',line:'#EDEDED',track:'#EFEFEF',hero:'#111111',heroInk:'#FFFFFF',heroSub:'#A6A6A6',heroTrack:'#2E2E2E',accent:'#FF4F1A',onAccent:'#111111',onAccentSub:'#2B1006',btnInk:'#FFFFFF',work:'#111111',personal:'#8A8A8A',rain:'#1F5BB5',sat:'#1F5BB5',sun:'#C2321F',dotIdle:'#D6D6D6',todayBg:'#111111',todayInk:'#FFFFFF',todayDot:'#FF4F1A'},
   tron:     {bg:'#02070B',tile:'#06111A',ink:'#DDF8FF',sub:'#86BCCB',faint:'#7AAAB8',line:'#0F2C38',track:'#0B2230',hero:'#040C13',heroInk:'#E6FCFF',heroSub:'#8CC6D5',heroTrack:'#0F2C38',accent:'#00E5FF',onAccent:'#00141A',onAccentSub:'#023340',btnInk:'#00E5FF',work:'#00C8E8',personal:'#FF9A3C',rain:'#6FE9FF',sat:'#6FE9FF',sun:'#FF8A5C',dotIdle:'#173847',todayBg:'#00E5FF',todayInk:'#00141A',todayDot:'#00141A',
-             nBg:'#000000',nTile:'#03090D',nInk:'#A6EEFA',nSub:'#6FA5B4'},
+             nBg:'#000000',nTile:'#03090D',nInk:'#A6EEFA',nSub:'#6FA5B4', tron: true, glow1:'0,229,255', glow2:'0,229,255', accent2:'#00E5FF'},
+  // Tron の色違い：線とタイルは1色目、時計の光・残り時間・NOW の線は2色目
+  tronlime: {bg:'#040803',tile:'#081207',ink:'#EAFFE4',sub:'#9DC48F',faint:'#8BB27E',line:'#14290F',track:'#0F200B',hero:'#060B04',heroInk:'#EEFFE8',heroSub:'#A6CB98',heroTrack:'#14290F',accent:'#7CFF3E',onAccent:'#061402',onAccentSub:'#17380A',btnInk:'#7CFF3E',work:'#6FEA4A',personal:'#FFE14D',rain:'#FFE566',sat:'#A8FF7A',sun:'#FFB23E',dotIdle:'#1A3312',todayBg:'#7CFF3E',todayInk:'#061402',todayDot:'#061402',
+             nBg:'#000000',nTile:'#050A04',nInk:'#CFFFC0',nSub:'#85AE78', tron: true, glow1:'124,255,62', glow2:'255,225,77', glowClock:'124,255,62', accent2:'#FFE14D'},
+  tronsynth:{bg:'#07040D',tile:'#110A1C',ink:'#F5EBFF',sub:'#B9A3D6',faint:'#A891C6',line:'#2A1A40',track:'#201330',hero:'#0A0612',heroInk:'#FAF2FF',heroSub:'#C0A9DC',heroTrack:'#2A1A40',accent:'#B66BFF',onAccent:'#14061F',onAccentSub:'#3A1A55',btnInk:'#B66BFF',work:'#A77BFF',personal:'#FF4FC8',rain:'#FF8FDB',sat:'#C79BFF',sun:'#FF6FA8',dotIdle:'#2E1E45',todayBg:'#B66BFF',todayInk:'#14061F',todayDot:'#14061F',
+             nBg:'#000000',nTile:'#0A0611',nInk:'#E8D6FF',nSub:'#A28BC0', tron: true, glow1:'182,107,255', glow2:'255,79,200', accent2:'#FF4FC8'},
   midnight: {bg:'#07080A',tile:'#15171B',ink:'#EDEAE3',sub:'#9EA2AA',faint:'#8B9098',line:'#24272C',track:'#24272C',hero:'#1E2127',heroInk:'#F4F1EA',heroSub:'#A7ABB3',heroTrack:'#33373E',accent:'#FFB547',onAccent:'#1A1408',onAccentSub:'#3A2A0E',btnInk:'#FFF1D9',work:'#7FA7FF',personal:'#5CC8B8',rain:'#8FB3FF',sat:'#8FB3FF',sun:'#FF8A7A',dotIdle:'#3A3E45',todayBg:'#FFB547',todayInk:'#1A1408',todayDot:'#1A1408'},
 };
 const FONT_STYLES = {
@@ -166,6 +171,7 @@ const conf = {
   place: store.get('place', SETTINGS.defaultPlace),
   geo: store.get('geo', null),
   demo: store.get('demo', false) || QS.get('demo') === '1',
+  screen: store.get('screen', 'always') === 'saver' ? 'saver' : 'always', // always: ずっと点灯 / saver: 夜と休日は消す
 };
 if (!CONN_RE.test(conf.url || '')) conf.url = '';
 if (!own(THEMES, conf.theme)) conf.theme = 'forest';
@@ -203,7 +209,10 @@ function normalizeUrl(u) {
 
 function applyTheme() {
   const t = Object.assign({}, NIGHT_DEFAULT, own(THEMES, conf.theme) ? THEMES[conf.theme] : THEMES.forest);
-  const map = {bg:'--bg',tile:'--tile',ink:'--ink',sub:'--sub',faint:'--faint',line:'--line',track:'--track',hero:'--hero',heroInk:'--hero-ink',heroSub:'--hero-sub',heroTrack:'--hero-track',accent:'--accent',onAccent:'--on-accent',onAccentSub:'--on-accent-sub',btnInk:'--btn-ink',work:'--work',personal:'--personal',rain:'--rain',sat:'--sat',sun:'--sun',dotIdle:'--dot-idle',todayBg:'--today-bg',todayInk:'--today-ink',todayDot:'--today-dot',nBg:'--n-bg',nTile:'--n-tile',nInk:'--n-ink',nSub:'--n-sub'};
+  if (!t.accent2) t.accent2 = t.accent;
+  if (!t.glow1) { t.glow1 = '0,229,255'; t.glow2 = '0,229,255'; }
+  if (!t.glowClock) t.glowClock = t.glow2;
+  const map = {glow1:'--glow1',glow2:'--glow2',glowClock:'--glow-clock',accent2:'--accent2',bg:'--bg',tile:'--tile',ink:'--ink',sub:'--sub',faint:'--faint',line:'--line',track:'--track',hero:'--hero',heroInk:'--hero-ink',heroSub:'--hero-sub',heroTrack:'--hero-track',accent:'--accent',onAccent:'--on-accent',onAccentSub:'--on-accent-sub',btnInk:'--btn-ink',work:'--work',personal:'--personal',rain:'--rain',sat:'--sat',sun:'--sun',dotIdle:'--dot-idle',todayBg:'--today-bg',todayInk:'--today-ink',todayDot:'--today-dot',nBg:'--n-bg',nTile:'--n-tile',nInk:'--n-ink',nSub:'--n-sub'};
   const root = document.documentElement.style;
   Object.keys(map).forEach((k) => root.setProperty(map[k], t[k]));
   const f = own(FONT_STYLES, conf.font) ? FONT_STYLES[conf.font] : FONT_STYLES.standard;
@@ -212,7 +221,8 @@ function applyTheme() {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = f.css; l.setAttribute('data-font', conf.font);
     document.head.appendChild(l);
   }
-  document.body.className = 't-' + (own(THEMES, conf.theme) ? conf.theme : 'forest') + ' f-' + (own(FONT_STYLES, conf.font) ? conf.font : 'standard');
+  const th = own(THEMES, conf.theme) ? conf.theme : 'forest';
+  document.body.className = 't-' + th + (t.tron && th !== 'tron' ? ' t-tron' : '') + ' f-' + (own(FONT_STYLES, conf.font) ? conf.font : 'standard');
   document.querySelector('meta[name="theme-color"]').setAttribute('content', t.bg);
 }
 
@@ -359,7 +369,8 @@ function mode(t) {
   if (t >= ns && t < so) return 'evening';
   return 'sleep';
 }
-const shouldHoldScreen = (t) => !isOffDay(t) && mode(t) !== 'sleep';
+// 「ずっと点けておく」のときは時間も曜日も関係なくスリープさせない（一度消えるとページからは点け直せないため）
+const shouldHoldScreen = (t) => conf.screen === 'always' || (!isOffDay(t) && mode(t) !== 'sleep');
 const showNight = (t) => mode(t) !== 'day' && Date.now() > state.peekUntil;
 
 let wakeLock = null;
@@ -825,7 +836,8 @@ function renderNight(t) {
       '<span class="x">' + (tw.rain ? '傘を忘れずに' : '傘はいらなさそう') + '</span>'
     : '<span class="l">明日の天気</span><span class="s" style="margin-top:auto;margin-bottom:auto">取得中…</span>';
   const m = mode(t);
-  $('nStatus').textContent = isOffDay(t) && m !== 'day' ? 'お休みの日 · 画面は自動で消えます'
+  $('nStatus').textContent = conf.screen === 'always' ? '夜間表示 · ' + SETTINGS.dayStart + ' から通常表示'
+    : isOffDay(t) && m !== 'day' ? 'お休みの日 · 画面は自動で消えます'
     : m === 'evening' ? '夜間表示 · ' + SETTINGS.screenOff + ' に画面オフ'
     : '消灯中 · ' + SETTINGS.dayStart + ' から通常表示';
 }
@@ -888,7 +900,7 @@ function openSetup(msg) {
   $('fUrl').value = '';
   $('fUrl').placeholder = conf.url ? '設定済み（キー末尾 …' + conf.url.slice(-4) + '）。変えるときだけ貼り付け' : 'https://script.google.com/macros/s/…/exec?key=…';
   $('fTheme').value = conf.theme; $('fTomorrow').value = conf.tomorrow; $('fMeet').value = conf.meetTarget; $('fFont').value = conf.font;
-  $('fPlace').value = conf.place;
+  $('fPlace').value = conf.place; $('fScreen').value = conf.screen;
   $('setupMsg').textContent = msg || '';
   $('btnClose').hidden = !conf.url && !conf.demo;
   $('setup').hidden = false;
@@ -901,6 +913,9 @@ function saveLooks() {
   const place = $('fPlace').value;
   conf.place = place === 'auto' || own(SETTINGS.places, place) ? place : SETTINGS.defaultPlace;
   store.set('place', conf.place);
+  conf.screen = $('fScreen').value === 'saver' ? 'saver' : 'always';
+  store.set('screen', conf.screen);
+  syncWake();
   state.lastWeather = 0;
 }
 $('setupForm').addEventListener('submit', async (e) => {
@@ -925,7 +940,7 @@ $('btnDemo').addEventListener('click', () => {
   $('setup').hidden = true; applyTheme(); start();
 });
 $('btnClose').addEventListener('click', () => { $('setup').hidden = true; });
-$('fTheme').addEventListener('change', () => { if ($('fTheme').value === 'tron') $('fFont').value = 'cyber'; });
+$('fTheme').addEventListener('change', () => { const v = $('fTheme').value; if (own(THEMES, v) && THEMES[v].tron) $('fFont').value = 'cyber'; });
 
 let pressTimer = null;
 $('clock').addEventListener('pointerdown', () => { pressTimer = setTimeout(() => openSetup(), 1200); });

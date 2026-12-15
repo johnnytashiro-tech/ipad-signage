@@ -282,28 +282,28 @@
   body.f-cyber .fchip { font-size: 16px; }
 
   /* ---------- Tron テーマ（ネオンの線とグリッド） ---------- */
-  body.t-tron #stage { background-image: linear-gradient(rgba(0,229,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,0.06) 1px, transparent 1px); background-size: 48px 48px; background-position: -1px -1px; }
-  body.t-tron .tile, body.t-tron #clock, body.t-tron #timer { border: 1px solid rgba(0,229,255,0.42); box-shadow: 0 0 18px rgba(0,229,255,0.10), inset 0 0 26px rgba(0,229,255,0.05); }
-  body.t-tron #next { background: rgba(0,229,255,0.06); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 0 26px rgba(0,229,255,0.30), inset 0 0 32px rgba(0,229,255,0.08); }
+  body.t-tron #stage { background-image: linear-gradient(rgba(var(--glow1),0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--glow1),0.06) 1px, transparent 1px); background-size: 48px 48px; background-position: -1px -1px; }
+  body.t-tron .tile, body.t-tron #clock, body.t-tron #timer { border: 1px solid rgba(var(--glow1),0.42); box-shadow: 0 0 18px rgba(var(--glow1),0.10), inset 0 0 26px rgba(var(--glow1),0.05); }
+  body.t-tron #next { background: rgba(var(--glow1),0.06); color: var(--ink); border: 1.5px solid var(--accent); box-shadow: 0 0 26px rgba(var(--glow1),0.30), inset 0 0 32px rgba(var(--glow1),0.08); }
   body.t-tron #next .after, body.t-tron .nmeta { color: var(--sub); }
-  body.t-tron #next .big .n { color: var(--accent); text-shadow: 0 0 18px rgba(0,229,255,0.65); }
-  body.t-tron #time { text-shadow: 0 0 24px rgba(0,229,255,0.55); }
-  body.t-tron .pop-card { border: 1px solid rgba(0,229,255,0.55); box-shadow: 0 0 30px rgba(0,229,255,0.22), 0 30px 90px rgba(0,0,0,0.6); }
-  body.t-tron #nTime { text-shadow: 0 0 24px rgba(0,229,255,0.35); }
-  body.t-tron .meet { background: rgba(0,229,255,0.08); color: var(--accent); border: 1.5px solid var(--accent); box-shadow: 0 0 14px rgba(0,229,255,0.30); }
+  body.t-tron #next .big .n { color: var(--accent2); text-shadow: 0 0 18px rgba(var(--glow2),0.65); }
+  body.t-tron #time { text-shadow: 0 0 24px rgba(var(--glow-clock),0.55); }
+  body.t-tron .pop-card { border: 1px solid rgba(var(--glow1),0.55); box-shadow: 0 0 30px rgba(var(--glow1),0.22), 0 30px 90px rgba(0,0,0,0.6); }
+  body.t-tron #nTime { text-shadow: 0 0 24px rgba(var(--glow-clock),0.35); }
+  body.t-tron .meet { background: rgba(var(--glow1),0.08); color: var(--accent); border: 1.5px solid var(--accent); box-shadow: 0 0 14px rgba(var(--glow1),0.30); }
   body.t-tron .fbig .fd { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
-  body.t-tron .fbig .fr { text-shadow: 0 0 14px rgba(0,229,255,0.35); }
-  body.t-tron #tmPlay { background: transparent; color: var(--accent); border: 2px solid var(--accent); box-shadow: 0 0 18px rgba(0,229,255,0.45); }
+  body.t-tron .fbig .fr { text-shadow: 0 0 14px rgba(var(--glow1),0.35); }
+  body.t-tron #tmPlay { background: transparent; color: var(--accent); border: 2px solid var(--accent); box-shadow: 0 0 18px rgba(var(--glow1),0.45); }
   body.t-tron .pill { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
   body.t-tron .dot, body.t-tron #ypFill { box-shadow: 0 0 8px var(--accent); }
-  body.t-tron .day.today { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 16px rgba(0,229,255,0.35); }
+  body.t-tron .day.today { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 16px rgba(var(--glow1),0.35); }
   body.t-tron .day.today .w, body.t-tron .day.today .d { color: var(--accent); }
   body.t-tron .day.today .ds i { background: var(--accent); }
   body.t-tron .day.today .ds em { color: var(--accent); }
-  body.t-tron .fchip { background: transparent; border: 1px solid rgba(0,229,255,0.28); }
+  body.t-tron .fchip { background: transparent; border: 1px solid rgba(var(--glow1),0.28); }
   body.t-tron .nowline b, body.t-tron .nowline i { background: var(--personal); box-shadow: 0 0 8px var(--personal); }
   body.t-tron .nowline span { color: var(--personal); }
-  body.t-tron .n-tile { border: 1px solid rgba(0,229,255,0.25); }
+  body.t-tron .n-tile { border: 1px solid rgba(var(--glow1),0.25); }
 </style>
 </head>
 <body>
@@ -382,7 +382,9 @@
             <option value="ocean">Ocean</option>
             <option value="mono">Mono</option>
             <option value="midnight">Midnight</option>
-            <option value="tron">Tron（サイバー）</option>
+            <option value="tron">Tron（シアン）</option>
+            <option value="tronlime">Tron（黄緑×黄色）</option>
+            <option value="tronsynth">Tron（紫×ピンク）</option>
           </select>
         </label>
         <label class="field">明日の予定の出し方
@@ -397,6 +399,12 @@
           <option value="auto">現在地（iPad の位置情報を使う）</option>
           <option value="fukuoka">福岡</option>
           <option value="tokyo">東京</option>
+        </select>
+      </label>
+      <label class="field">画面の点灯
+        <select id="fScreen">
+          <option value="always">ずっと点けておく（常時給電のとき）</option>
+          <option value="saver">夜（21:30〜）と土日祝は消す</option>
         </select>
       </label>
       <label class="field">フォント
@@ -424,6 +432,6 @@
 
 </div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
