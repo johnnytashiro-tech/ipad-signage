@@ -3,6 +3,7 @@
 /* =====================================================================
    設定（必要に応じて書き換えてください）
    ===================================================================== */
+const APP_VERSION = 11; // 公開するたびに version.json と index.html の ?v= と一緒に上げる
 const SETTINGS = {
   // 天気と地名。設定画面で「現在地／福岡／東京」を選べる（現在地が取れないときは福岡）
   places: {
@@ -902,6 +903,7 @@ function openSetup(msg) {
   $('fTheme').value = conf.theme; $('fTomorrow').value = conf.tomorrow; $('fMeet').value = conf.meetTarget; $('fFont').value = conf.font;
   $('fPlace').value = conf.place; $('fScreen').value = conf.screen;
   $('setupMsg').textContent = msg || '';
+  $('verInfo').textContent = 'バージョン ' + APP_VERSION;
   $('btnClose').hidden = !conf.url && !conf.demo;
   $('setup').hidden = false;
 }
@@ -929,7 +931,7 @@ $('setupForm').addEventListener('submit', async (e) => {
   saveLooks();
   if (conf.place === 'auto') {
     $('setupMsg').textContent = '現在地を確認しています…';
-    const ok = await locate(true);
+    const ok = await Promise.race([locate(true), sleep(8000).then(() => false)]);
     if (!ok && !conf.geo) { $('setupMsg').textContent = '現在地を取得できなかったので、福岡の天気を表示します'; await sleep(1800); }
   }
   $('setup').hidden = true; applyTheme(); start();
@@ -940,6 +942,13 @@ $('btnDemo').addEventListener('click', () => {
   $('setup').hidden = true; applyTheme(); start();
 });
 $('btnClose').addEventListener('click', () => { $('setup').hidden = true; });
+// テーマ・フォントなどは選んだ時点で保存して反映（「閉じる」でもそのまま残る）
+['fTheme', 'fTomorrow', 'fPlace', 'fFont', 'fScreen', 'fMeet'].forEach((id) => $(id).addEventListener('change', () => {
+  const placeBefore = conf.place;
+  saveLooks(); applyTheme(); render();
+  if (conf.place !== placeBefore) { if (conf.place === 'auto') locate(true); else fetchWeather(); }
+}));
+$('btnReload').addEventListener('click', () => reloadLatest(APP_VERSION + '-' + Date.now()));
 $('fTheme').addEventListener('change', () => { const v = $('fTheme').value; if (own(THEMES, v) && THEMES[v].tron) $('fFont').value = 'cyber'; });
 
 let pressTimer = null;
@@ -992,6 +1001,21 @@ function scheduleTick() {
   const t = now();
   tickTimer = setTimeout(tick, (60 - t.getSeconds()) * 1000 - t.getMilliseconds() + 50);
 }
+/* 新しい版を公開したら自動で読み直す（アクセスガイド中でアプリを閉じられなくても更新されるように） */
+let lastVersionCheck = 0;
+function reloadLatest(tag) {
+  const q = new URLSearchParams(location.search); q.set('u', tag);
+  location.replace(location.pathname + '?' + q.toString());
+}
+async function checkVersion() {
+  lastVersionCheck = Date.now();
+  if (!$('setup').hidden || !$('dayPop').hidden) return;
+  try {
+    const res = await fetch('version.json', { cache: 'no-store' });
+    const v = Number((await res.json()).v);
+    if (isFinite(v) && v > APP_VERSION) reloadLatest(v + '-' + Math.floor(Date.now() / MIN));
+  } catch (e) { /* 取れなければ次の機会に */ }
+}
 function tick() {
   const t = now();
   const sleeping = mode(t) === 'sleep';
@@ -1000,7 +1024,8 @@ function tick() {
   if (!conf.demo && conf.url && Date.now() - state.lastCalTry >= calEvery) fetchCalendar();
   if (Date.now() - state.lastWeather >= wxEvery) fetchWeather();
   // 1日1回（4時台）ページを読み直して最新の状態に
-  if (t.getHours() === 4 && store.get('reloaded') !== ymd(t)) { store.set('reloaded', ymd(t)); location.reload(); return; }
+  if (t.getHours() === 4 && store.get('reloaded') !== ymd(t)) { store.set('reloaded', ymd(t)); reloadLatest('d' + ymd(t)); return; }
+  if (Date.now() - lastVersionCheck >= 15 * MIN) checkVersion();
   render(); syncWake(); scheduleTick();
 }
 
@@ -1017,6 +1042,7 @@ function start() {
   render(); syncWake();
   if (!conf.demo) { fetchCalendar(); fetchWeather(); }
   scheduleTick();
+  setTimeout(checkVersion, 5000);
 }
 
 document.addEventListener('visibilitychange', () => {
@@ -1026,6 +1052,7 @@ document.addEventListener('visibilitychange', () => {
   if (!conf.demo && conf.url && Date.now() - state.lastCalTry >= (sleeping ? 30 : SETTINGS.calendarRefreshMin) * MIN) fetchCalendar();
   if (!conf.demo && Date.now() - state.lastWeather >= SETTINGS.weatherRefreshMin * MIN) fetchWeather();
   render(); syncWake(); scheduleTick();
+  checkVersion();
 });
 document.addEventListener('pointerdown', (e) => {
   if (!$('setup').hidden) return;

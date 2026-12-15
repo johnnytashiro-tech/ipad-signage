@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Signage">
 <meta name="theme-color" content="#0A1310">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -257,6 +257,8 @@
   .btn.primary { background: var(--accent); color: var(--on-accent); }
   .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--sub); }
   #setupMsg { min-height: 24px; font-size: 16px; color: var(--sub); }
+  .setup-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; border-top: 1px solid var(--line); font-size: 15px; color: var(--sub); }
+  .setup-foot .btn { height: 46px; font-size: 16px; padding: 0 20px; }
 
   /* ---------- フォントの種類 ---------- */
   body.f-round { --r: 38px; }
@@ -426,12 +428,13 @@
         <button type="button" class="btn ghost" id="btnDemo">デモデータで表示</button>
         <button type="button" class="btn ghost" id="btnClose">閉じる</button>
       </div>
-      <p style="font-size: 15px">時計を長押しすると、いつでもこの画面を開けます。</p>
+      <p style="font-size: 15px">時計を長押しすると、いつでもこの画面を開けます。テーマなどは選んだ時点で反映されます。</p>
+      <div class="setup-foot"><span id="verInfo"></span><button type="button" class="btn ghost" id="btnReload">最新の版に更新</button></div>
     </form>
   </section>
 
 </div>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
