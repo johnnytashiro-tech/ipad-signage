@@ -3,7 +3,7 @@
 /* =====================================================================
    設定（必要に応じて書き換えてください）
    ===================================================================== */
-const APP_VERSION = 12; // 公開するたびに version.json と index.html の ?v= と一緒に上げる
+const APP_VERSION = 13; // 公開するたびに version.json と index.html の ?v= と一緒に上げる
 const SETTINGS = {
   // 天気と地名。設定画面で「現在地／福岡／東京」を選べる（現在地が取れないときは福岡）
   places: {
@@ -41,11 +41,13 @@ const THEMES = {
   tron:     {bg:'#02070B',tile:'#06111A',ink:'#DDF8FF',sub:'#86BCCB',faint:'#7AAAB8',line:'#0F2C38',track:'#0B2230',hero:'#040C13',heroInk:'#E6FCFF',heroSub:'#8CC6D5',heroTrack:'#0F2C38',accent:'#00E5FF',onAccent:'#00141A',onAccentSub:'#023340',btnInk:'#00E5FF',work:'#00C8E8',personal:'#FF9A3C',rain:'#6FE9FF',sat:'#6FE9FF',sun:'#FF8A5C',dotIdle:'#173847',todayBg:'#00E5FF',todayInk:'#00141A',todayDot:'#00141A',
              nBg:'#000000',nTile:'#03090D',nInk:'#A6EEFA',nSub:'#6FA5B4', tron: true, glow1:'0,229,255', glow2:'0,229,255', accent2:'#00E5FF'},
   // Tron の色違い：シアンと同じく「基本は1色＋NOW の線・個人の予定だけ差し色」
-  tronorange:{bg:'#0A0603',tile:'#150C06',ink:'#FFF0E2',sub:'#CFA586',faint:'#BC9474',line:'#38200F',track:'#2A180B',hero:'#0E0804',heroInk:'#FFF4EA',heroSub:'#D9AE8E',heroTrack:'#38200F',accent:'#FF8C1A',onAccent:'#1A0B00',onAccentSub:'#4A2402',btnInk:'#FF8C1A',work:'#F07A12',personal:'#00E5FF',rain:'#FFB46A',sat:'#6FE9FF',sun:'#FF5A3C',dotIdle:'#3A2414',todayBg:'#FF8C1A',todayInk:'#1A0B00',todayDot:'#1A0B00',
+  tronorange:{bg:'#0A0603',tile:'#150C06',ink:'#FFF0E2',sub:'#CFA586',faint:'#BC9474',line:'#38200F',track:'#2A180B',hero:'#0E0804',heroInk:'#FFF4EA',heroSub:'#D9AE8E',heroTrack:'#38200F',accent:'#FF8C1A',onAccent:'#1A0B00',onAccentSub:'#4A2402',btnInk:'#FF8C1A',work:'#F07A12',personal:'#FF3344',rain:'#FFB46A',sat:'#FFC27A',sun:'#FF3344',dotIdle:'#3A2414',todayBg:'#FF8C1A',todayInk:'#1A0B00',todayDot:'#1A0B00',
              nBg:'#000000',nTile:'#0A0603',nInk:'#FFD9B0',nSub:'#B48A68', tron: true, glow1:'255,140,26'},
+  tronred:  {bg:'#0B0304',tile:'#170709',ink:'#FFE9EB',sub:'#D49A9F',faint:'#C1888D',line:'#3D1015',track:'#2E0C10',hero:'#100405',heroInk:'#FFEFF0',heroSub:'#DEA5AA',heroTrack:'#3D1015',accent:'#FF3344',onAccent:'#1F0306',onAccentSub:'#540B14',btnInk:'#FF3344',work:'#F0303F',personal:'#FF9A2E',rain:'#FF8A92',sat:'#FF9AA2',sun:'#FF9A2E',dotIdle:'#3A1418',todayBg:'#FF3344',todayInk:'#1F0306',todayDot:'#1F0306',
+             nBg:'#000000',nTile:'#0B0304',nInk:'#FFC9CD',nSub:'#B8858A', tron: true, glow1:'255,51,68'},
   tronlime: {bg:'#040803',tile:'#081207',ink:'#EAFFE4',sub:'#9DC48F',faint:'#8BB27E',line:'#14290F',track:'#0F200B',hero:'#060B04',heroInk:'#EEFFE8',heroSub:'#A6CB98',heroTrack:'#14290F',accent:'#7CFF3E',onAccent:'#061402',onAccentSub:'#17380A',btnInk:'#7CFF3E',work:'#6FEA4A',personal:'#FFE14D',rain:'#A8FF7A',sat:'#A8FF7A',sun:'#FFD23E',dotIdle:'#1A3312',todayBg:'#7CFF3E',todayInk:'#061402',todayDot:'#061402',
              nBg:'#000000',nTile:'#050A04',nInk:'#CFFFC0',nSub:'#85AE78', tron: true, glow1:'124,255,62'},
-  tronyellow:{bg:'#090802',tile:'#141105',ink:'#FFFBE0',sub:'#CFC08A',faint:'#BCAD78',line:'#352D0E',track:'#28220A',hero:'#0C0A03',heroInk:'#FFFCE8',heroSub:'#D8C995',heroTrack:'#352D0E',accent:'#FFE03C',onAccent:'#1A1500',onAccentSub:'#463A05',btnInk:'#FFE03C',work:'#F2D02E',personal:'#7CFF3E',rain:'#FFEE8A',sat:'#B6FF8A',sun:'#FFB23E',dotIdle:'#33290C',todayBg:'#FFE03C',todayInk:'#1A1500',todayDot:'#1A1500',
+  tronyellow:{bg:'#090802',tile:'#141105',ink:'#FFFBE0',sub:'#CFC08A',faint:'#BCAD78',line:'#352D0E',track:'#28220A',hero:'#0C0A03',heroInk:'#FFFCE8',heroSub:'#D8C995',heroTrack:'#352D0E',accent:'#FFE03C',onAccent:'#1A1500',onAccentSub:'#463A05',btnInk:'#FFE03C',work:'#F2D02E',personal:'#FF8C1A',rain:'#FFEE8A',sat:'#FFF0A0',sun:'#FF8C1A',dotIdle:'#33290C',todayBg:'#FFE03C',todayInk:'#1A1500',todayDot:'#1A1500',
              nBg:'#000000',nTile:'#0A0903',nInk:'#FFF2B8',nSub:'#B3A56E', tron: true, glow1:'255,224,60'},
   tronsynth:{bg:'#07040D',tile:'#110A1C',ink:'#F5EBFF',sub:'#B9A3D6',faint:'#A891C6',line:'#2A1A40',track:'#201330',hero:'#0A0612',heroInk:'#FAF2FF',heroSub:'#C0A9DC',heroTrack:'#2A1A40',accent:'#B66BFF',onAccent:'#14061F',onAccentSub:'#3A1A55',btnInk:'#B66BFF',work:'#A77BFF',personal:'#FF4FC8',rain:'#D2A6FF',sat:'#C9A2FF',sun:'#FF6FB5',dotIdle:'#2E1E45',todayBg:'#B66BFF',todayInk:'#14061F',todayDot:'#14061F',
              nBg:'#000000',nTile:'#0A0611',nInk:'#E8D6FF',nSub:'#A28BC0', tron: true, glow1:'182,107,255'},
