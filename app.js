@@ -3,7 +3,7 @@
 /* =====================================================================
    設定（必要に応じて書き換えてください）
    ===================================================================== */
-const APP_VERSION = 11; // 公開するたびに version.json と index.html の ?v= と一緒に上げる
+const APP_VERSION = 12; // 公開するたびに version.json と index.html の ?v= と一緒に上げる
 const SETTINGS = {
   // 天気と地名。設定画面で「現在地／福岡／東京」を選べる（現在地が取れないときは福岡）
   places: {
@@ -40,11 +40,17 @@ const THEMES = {
   mono:     {bg:'#E8E8E6',tile:'#FFFFFF',ink:'#111111',sub:'#575757',faint:'#636363',line:'#EDEDED',track:'#EFEFEF',hero:'#111111',heroInk:'#FFFFFF',heroSub:'#A6A6A6',heroTrack:'#2E2E2E',accent:'#FF4F1A',onAccent:'#111111',onAccentSub:'#2B1006',btnInk:'#FFFFFF',work:'#111111',personal:'#8A8A8A',rain:'#1F5BB5',sat:'#1F5BB5',sun:'#C2321F',dotIdle:'#D6D6D6',todayBg:'#111111',todayInk:'#FFFFFF',todayDot:'#FF4F1A'},
   tron:     {bg:'#02070B',tile:'#06111A',ink:'#DDF8FF',sub:'#86BCCB',faint:'#7AAAB8',line:'#0F2C38',track:'#0B2230',hero:'#040C13',heroInk:'#E6FCFF',heroSub:'#8CC6D5',heroTrack:'#0F2C38',accent:'#00E5FF',onAccent:'#00141A',onAccentSub:'#023340',btnInk:'#00E5FF',work:'#00C8E8',personal:'#FF9A3C',rain:'#6FE9FF',sat:'#6FE9FF',sun:'#FF8A5C',dotIdle:'#173847',todayBg:'#00E5FF',todayInk:'#00141A',todayDot:'#00141A',
              nBg:'#000000',nTile:'#03090D',nInk:'#A6EEFA',nSub:'#6FA5B4', tron: true, glow1:'0,229,255', glow2:'0,229,255', accent2:'#00E5FF'},
-  // Tron の色違い：線とタイルは1色目、時計の光・残り時間・NOW の線は2色目
-  tronlime: {bg:'#040803',tile:'#081207',ink:'#EAFFE4',sub:'#9DC48F',faint:'#8BB27E',line:'#14290F',track:'#0F200B',hero:'#060B04',heroInk:'#EEFFE8',heroSub:'#A6CB98',heroTrack:'#14290F',accent:'#7CFF3E',onAccent:'#061402',onAccentSub:'#17380A',btnInk:'#7CFF3E',work:'#6FEA4A',personal:'#FFE14D',rain:'#FFE566',sat:'#A8FF7A',sun:'#FFB23E',dotIdle:'#1A3312',todayBg:'#7CFF3E',todayInk:'#061402',todayDot:'#061402',
-             nBg:'#000000',nTile:'#050A04',nInk:'#CFFFC0',nSub:'#85AE78', tron: true, glow1:'124,255,62', glow2:'255,225,77', glowClock:'124,255,62', accent2:'#FFE14D'},
-  tronsynth:{bg:'#07040D',tile:'#110A1C',ink:'#F5EBFF',sub:'#B9A3D6',faint:'#A891C6',line:'#2A1A40',track:'#201330',hero:'#0A0612',heroInk:'#FAF2FF',heroSub:'#C0A9DC',heroTrack:'#2A1A40',accent:'#B66BFF',onAccent:'#14061F',onAccentSub:'#3A1A55',btnInk:'#B66BFF',work:'#A77BFF',personal:'#FF4FC8',rain:'#FF8FDB',sat:'#C79BFF',sun:'#FF6FA8',dotIdle:'#2E1E45',todayBg:'#B66BFF',todayInk:'#14061F',todayDot:'#14061F',
-             nBg:'#000000',nTile:'#0A0611',nInk:'#E8D6FF',nSub:'#A28BC0', tron: true, glow1:'182,107,255', glow2:'255,79,200', accent2:'#FF4FC8'},
+  // Tron の色違い：シアンと同じく「基本は1色＋NOW の線・個人の予定だけ差し色」
+  tronorange:{bg:'#0A0603',tile:'#150C06',ink:'#FFF0E2',sub:'#CFA586',faint:'#BC9474',line:'#38200F',track:'#2A180B',hero:'#0E0804',heroInk:'#FFF4EA',heroSub:'#D9AE8E',heroTrack:'#38200F',accent:'#FF8C1A',onAccent:'#1A0B00',onAccentSub:'#4A2402',btnInk:'#FF8C1A',work:'#F07A12',personal:'#00E5FF',rain:'#FFB46A',sat:'#6FE9FF',sun:'#FF5A3C',dotIdle:'#3A2414',todayBg:'#FF8C1A',todayInk:'#1A0B00',todayDot:'#1A0B00',
+             nBg:'#000000',nTile:'#0A0603',nInk:'#FFD9B0',nSub:'#B48A68', tron: true, glow1:'255,140,26'},
+  tronlime: {bg:'#040803',tile:'#081207',ink:'#EAFFE4',sub:'#9DC48F',faint:'#8BB27E',line:'#14290F',track:'#0F200B',hero:'#060B04',heroInk:'#EEFFE8',heroSub:'#A6CB98',heroTrack:'#14290F',accent:'#7CFF3E',onAccent:'#061402',onAccentSub:'#17380A',btnInk:'#7CFF3E',work:'#6FEA4A',personal:'#FFE14D',rain:'#A8FF7A',sat:'#A8FF7A',sun:'#FFD23E',dotIdle:'#1A3312',todayBg:'#7CFF3E',todayInk:'#061402',todayDot:'#061402',
+             nBg:'#000000',nTile:'#050A04',nInk:'#CFFFC0',nSub:'#85AE78', tron: true, glow1:'124,255,62'},
+  tronyellow:{bg:'#090802',tile:'#141105',ink:'#FFFBE0',sub:'#CFC08A',faint:'#BCAD78',line:'#352D0E',track:'#28220A',hero:'#0C0A03',heroInk:'#FFFCE8',heroSub:'#D8C995',heroTrack:'#352D0E',accent:'#FFE03C',onAccent:'#1A1500',onAccentSub:'#463A05',btnInk:'#FFE03C',work:'#F2D02E',personal:'#7CFF3E',rain:'#FFEE8A',sat:'#B6FF8A',sun:'#FFB23E',dotIdle:'#33290C',todayBg:'#FFE03C',todayInk:'#1A1500',todayDot:'#1A1500',
+             nBg:'#000000',nTile:'#0A0903',nInk:'#FFF2B8',nSub:'#B3A56E', tron: true, glow1:'255,224,60'},
+  tronsynth:{bg:'#07040D',tile:'#110A1C',ink:'#F5EBFF',sub:'#B9A3D6',faint:'#A891C6',line:'#2A1A40',track:'#201330',hero:'#0A0612',heroInk:'#FAF2FF',heroSub:'#C0A9DC',heroTrack:'#2A1A40',accent:'#B66BFF',onAccent:'#14061F',onAccentSub:'#3A1A55',btnInk:'#B66BFF',work:'#A77BFF',personal:'#FF4FC8',rain:'#D2A6FF',sat:'#C9A2FF',sun:'#FF6FB5',dotIdle:'#2E1E45',todayBg:'#B66BFF',todayInk:'#14061F',todayDot:'#14061F',
+             nBg:'#000000',nTile:'#0A0611',nInk:'#E8D6FF',nSub:'#A28BC0', tron: true, glow1:'182,107,255'},
+  tronpink: {bg:'#0C030A',tile:'#170814',ink:'#FFE8F7',sub:'#D29ABF',faint:'#BF88AD',line:'#3D1232',track:'#2E0D26',hero:'#10040D',heroInk:'#FFEEF9',heroSub:'#DBA5C8',heroTrack:'#3D1232',accent:'#FF4FC8',onAccent:'#1F0418',onAccentSub:'#52123F',btnInk:'#FF4FC8',work:'#F04AB8',personal:'#B66BFF',rain:'#FF9BDF',sat:'#C9A2FF',sun:'#FF5C8A',dotIdle:'#3A1631',todayBg:'#FF4FC8',todayInk:'#1F0418',todayDot:'#1F0418',
+             nBg:'#000000',nTile:'#0B0309',nInk:'#FFCDEE',nSub:'#B884A6', tron: true, glow1:'255,79,200'},
   midnight: {bg:'#07080A',tile:'#15171B',ink:'#EDEAE3',sub:'#9EA2AA',faint:'#8B9098',line:'#24272C',track:'#24272C',hero:'#1E2127',heroInk:'#F4F1EA',heroSub:'#A7ABB3',heroTrack:'#33373E',accent:'#FFB547',onAccent:'#1A1408',onAccentSub:'#3A2A0E',btnInk:'#FFF1D9',work:'#7FA7FF',personal:'#5CC8B8',rain:'#8FB3FF',sat:'#8FB3FF',sun:'#FF8A7A',dotIdle:'#3A3E45',todayBg:'#FFB547',todayInk:'#1A1408',todayDot:'#1A1408'},
 };
 const FONT_STYLES = {
@@ -211,7 +217,8 @@ function normalizeUrl(u) {
 function applyTheme() {
   const t = Object.assign({}, NIGHT_DEFAULT, own(THEMES, conf.theme) ? THEMES[conf.theme] : THEMES.forest);
   if (!t.accent2) t.accent2 = t.accent;
-  if (!t.glow1) { t.glow1 = '0,229,255'; t.glow2 = '0,229,255'; }
+  if (!t.glow1) t.glow1 = '0,229,255';
+  if (!t.glow2) t.glow2 = t.glow1;
   if (!t.glowClock) t.glowClock = t.glow2;
   const map = {glow1:'--glow1',glow2:'--glow2',glowClock:'--glow-clock',accent2:'--accent2',bg:'--bg',tile:'--tile',ink:'--ink',sub:'--sub',faint:'--faint',line:'--line',track:'--track',hero:'--hero',heroInk:'--hero-ink',heroSub:'--hero-sub',heroTrack:'--hero-track',accent:'--accent',onAccent:'--on-accent',onAccentSub:'--on-accent-sub',btnInk:'--btn-ink',work:'--work',personal:'--personal',rain:'--rain',sat:'--sat',sun:'--sun',dotIdle:'--dot-idle',todayBg:'--today-bg',todayInk:'--today-ink',todayDot:'--today-dot',nBg:'--n-bg',nTile:'--n-tile',nInk:'--n-ink',nSub:'--n-sub'};
   const root = document.documentElement.style;
